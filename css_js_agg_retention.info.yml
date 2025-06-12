@@ -1,0 +1,5 @@
+name: CSS/JS Aggregation Retention
+type: module
+package: Performance
+core_version_requirement: ^10.2 || ^11
+description: 'Prevents deletion of recent CSS/JS aggregates during cache rebuilds, improving performance on large sites.'

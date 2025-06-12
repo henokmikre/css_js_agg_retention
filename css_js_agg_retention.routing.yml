@@ -1,0 +1,7 @@
+css_js_agg_retention.settings:
+  path: '/admin/config/development/performance/css-js-agg-retention'
+  defaults:
+    _form: '\Drupal\css_js_agg_retention\Form\AggRetentionSettingsForm'
+    _title: 'CSS/JS aggregation retention'
+  requirements:
+    _permission: 'administer site configuration'

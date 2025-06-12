@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the CSS/JS Aggregation Retention.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function css_js_agg_retention_install() {
+  \Drupal::messenger()->addStatus(t(
+    'CSS/JS Aggregation Retention module installed. Recent asset aggregates will now be preserved during cache rebuilds.'
+  ));
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function css_js_agg_retention_uninstall() {
+  \Drupal::messenger()->addStatus(t('CSS/JS Aggregation Retention module uninstalled. All asset aggregates will be deleted on next cache rebuild.'));
+}

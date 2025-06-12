@@ -1,0 +1,63 @@
+{
+  "name": "drupal/css_js_agg_retention",
+  "type": "drupal-module",
+  "description": "Prevents deletion of recent CSS/JS aggregates during cache rebuilds.",
+  "keywords": ["Drupal", "Performance", "Assets", "CSS", "JS"],
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://www.drupal.org/project/css_js_agg_retention",
+  "authors": [
+    {
+      "name": "Henok Mikre",
+      "role": "Maintainer",
+      "homepage": "https://www.drupal.org/u/henokmikre"
+    }
+  ],
+  "require": {
+    "drupal/core": "^10.1 || ^11"
+  },
+  "require-dev": {
+    "drupal/core-dev": "^10.1 || ^11",
+    "drush/drush": "^13.6"
+  },
+  "config": {
+    "preferred-install": "dist",
+    "sort-packages": true,
+    "allow-plugins": {
+      "composer/installers": true,
+      "cweagans/composer-patches": true,
+      "drupal/core-composer-scaffold": true,
+      "php-http/discovery": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true,
+      "tbachert/spi": true,
+      "phpstan/extension-installer": true
+    }
+  },
+  "scripts": {
+        "si": "drush si -yv standard",
+        "phpcs": "phpcs -n -s src tests",
+        "phpcbf": "phpcbf -n src tests",
+        "lint": "parallel-lint src tests",
+        "unit": "phpunit --colors tests",
+        "test": [
+          "@phpcs",
+          "@phpcbf",
+          "@lint",
+          "@unit"
+        ]
+    },
+  "extra": {
+        "installer-paths": {
+            "web/core": ["type:drupal-core"]
+        },
+        "drupal-scaffold": {
+            "locations": {
+                "web-root": "web/"
+            },
+            "file-mapping": {
+                "[project-root]/.editorconfig": false,
+                "[project-root]/.gitattributes": false,
+                "[project-root]/.gitignore": false
+            }
+        }
+    }
+}

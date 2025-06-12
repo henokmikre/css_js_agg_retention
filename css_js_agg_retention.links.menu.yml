@@ -1,0 +1,6 @@
+css_js_agg_retention.settings:
+  title: 'CSS/JS aggregation retention'
+  description: 'Configure how long aggregated CSS and JS files are kept after cache clears.'
+  route_name: css_js_agg_retention.settings
+  parent: system.performance_settings
+  weight: 20

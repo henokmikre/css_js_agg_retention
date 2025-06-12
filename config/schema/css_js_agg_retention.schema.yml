@@ -1,0 +1,7 @@
+css_js_agg_retention.settings:
+  type: mapping
+  label: 'CSS/JS Aggregation Retention settings'
+  mapping:
+    retention_days:
+      type: integer
+      label: 'Retention period in days'

@@ -1,0 +1,5 @@
+services:
+  css_js_agg_retention.commands:
+    class: \Drupal\css_js_agg_retention\Commands\CssJsAggRetentionCommands
+    tags:
+      - { name: drush.command }
