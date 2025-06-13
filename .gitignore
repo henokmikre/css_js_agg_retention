@@ -2,6 +2,9 @@
 /web/
 /composer.lock
 .env
+phpcs.xml.dist
 .phpunit.result.cache
+phpstan.neon
+phpstan-baseline.neon
 .idea
 *.swp

@@ -2,6 +2,7 @@
 
 namespace Drupal\css_js_agg_retention\Asset;
 
+use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Asset\AssetCollectionGroupOptimizerInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\File\FileSystemInterface;
@@ -38,6 +39,11 @@ abstract class BaseOptimizerSelectiveDelete implements AssetCollectionGroupOptim
   protected ConfigFactoryInterface $configFactory;
 
   /**
+   * The time service.
+   */
+  protected TimeInterface $time;
+
+  /**
    * Constructs a new BaseOptimizerSelectiveDelete.
    *
    * @param \Drupal\Core\Asset\AssetCollectionGroupOptimizerInterface $inner
@@ -48,17 +54,21 @@ abstract class BaseOptimizerSelectiveDelete implements AssetCollectionGroupOptim
    *   The logger factory.
    * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
    *   The config factory.
+   * @param \Drupal\Component\Datetime\TimeInterface $time
+   *   The time service.
    */
   public function __construct(
     AssetCollectionGroupOptimizerInterface $inner,
     FileSystemInterface $file_system,
     LoggerChannelFactoryInterface $logger_factory,
     ConfigFactoryInterface $config_factory,
+    TimeInterface $time,
   ) {
     $this->inner = $inner;
     $this->fileSystem = $file_system;
     $this->loggerFactory = $logger_factory;
     $this->configFactory = $config_factory;
+    $this->time = $time;
   }
 
   /**
@@ -86,7 +96,7 @@ abstract class BaseOptimizerSelectiveDelete implements AssetCollectionGroupOptim
       return;
     }
 
-    $now = \Drupal::time()->getRequestTime();
+    $now = $this->time->getRequestTime();
     $files = $this->fileSystem->scanDirectory($dir, '/.*/', ['recurse' => TRUE]);
     $removed = 0;
     $scanned = count($files);

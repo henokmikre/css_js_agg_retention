@@ -1,5 +1,6 @@
 services:
   css_js_agg_retention.commands:
     class: \Drupal\css_js_agg_retention\Commands\CssJsAggRetentionCommands
+    arguments: ['@asset.css.collection_optimizer', '@asset.js.collection_optimizer', '@file_system']
     tags:
       - { name: drush.command }

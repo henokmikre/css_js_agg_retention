@@ -4,6 +4,7 @@ namespace Drupal\Tests\css_js_agg_retention\Unit\Asset;
 
 use Drupal\css_js_agg_retention\Asset\BaseOptimizerSelectiveDelete;
 use Drupal\Core\Asset\AssetCollectionGroupOptimizerInterface;
+use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Core\File\FileSystemInterface;
@@ -31,9 +32,10 @@ class BaseOptimizerSelectiveDeleteTest extends UnitTestCase {
     $logger = $this->prophesize(LoggerChannelInterface::class);
     $configFactory = $this->prophesize(ConfigFactoryInterface::class);
     $config = $this->prophesize(ImmutableConfig::class);
+    $time = $this->prophesize(TimeInterface::class);
 
     // Create a concrete test class that can be controlled for testing.
-    $testClass = new class($inner->reveal(), $fileSystem->reveal(), $loggerFactory->reveal(), $configFactory->reveal()) extends BaseOptimizerSelectiveDelete {
+    $testClass = new class($inner->reveal(), $fileSystem->reveal(), $loggerFactory->reveal(), $configFactory->reveal(), $time->reveal()) extends BaseOptimizerSelectiveDelete {
 
       /**
        * Test file timestamps for mocking filemtime behavior.
@@ -80,7 +82,7 @@ class BaseOptimizerSelectiveDeleteTest extends UnitTestCase {
           return;
         }
 
-        $now = $this->testTime ?? time();
+        $now = $this->testTime ?? $this->time->getRequestTime();
         $files = $this->fileSystem->scanDirectory($dir, '/.*/', ['recurse' => TRUE]);
         $removed = 0;
         $scanned = count($files);
@@ -121,6 +123,9 @@ class BaseOptimizerSelectiveDeleteTest extends UnitTestCase {
 
     $fileSystem->scanDirectory('test://assets', '/.*/', ['recurse' => TRUE])
       ->willReturn([$recent_file, $old_file]);
+
+    // Mock time service.
+    $time->getRequestTime()->willReturn($now);
 
     // Set up test time and file timestamps.
     $testClass->setTestTime($now);

@@ -3,12 +3,12 @@ services:
   css_js_agg_retention.css_optimizer:
     decorates: asset.css.collection_optimizer
     class: Drupal\css_js_agg_retention\Asset\CssOptimizerSelectiveDelete
-    arguments: ['@css_js_agg_retention.css_optimizer.inner', '@file_system', '@logger.factory', '@config.factory']
+    arguments: ['@css_js_agg_retention.css_optimizer.inner', '@file_system', '@logger.factory', '@config.factory', '@datetime.time']
     public: false
 
   # JS decorator
   css_js_agg_retention.js_optimizer:
     decorates: asset.js.collection_optimizer
     class: Drupal\css_js_agg_retention\Asset\JsOptimizerSelectiveDelete
-    arguments: ['@css_js_agg_retention.js_optimizer.inner', '@file_system', '@logger.factory', '@config.factory']
+    arguments: ['@css_js_agg_retention.js_optimizer.inner', '@file_system', '@logger.factory', '@config.factory', '@datetime.time']
     public: false
