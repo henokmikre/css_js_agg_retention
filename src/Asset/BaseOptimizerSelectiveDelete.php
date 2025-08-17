@@ -124,6 +124,14 @@ abstract class BaseOptimizerSelectiveDelete implements AssetCollectionGroupOptim
   }
 
   /**
+   * {@inheritdoc}
+   */
+  public function getAll(): array {
+    // Proxy to inner service.
+    return $this->inner->getAll();
+  }
+
+  /**
    * Gets the assets directory path.
    *
    * @return string
