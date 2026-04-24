@@ -4,7 +4,6 @@ namespace Drupal\css_js_agg_retention\Form;
 
 use Drupal\Core\Form\ConfigFormBase;
 use Drupal\Core\Form\FormStateInterface;
-use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Configure CSS/JS aggregation retention settings.
@@ -15,15 +14,6 @@ class AggRetentionSettingsForm extends ConfigFormBase {
    * Default retention period in days.
    */
   protected const DEFAULT_DAYS = 45;
-
-  /**
-   * {@inheritdoc}
-   */
-  public static function create(ContainerInterface $container): self {
-    return new static(
-      $container->get('config.factory')
-    );
-  }
 
   /**
    * {@inheritdoc}
